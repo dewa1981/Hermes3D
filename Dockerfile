@@ -40,6 +40,8 @@ COPY --from=deps /app/node_modules ./node_modules
 # next.config.ts needs the typescript package at runtime to transpile the config
 COPY --from=builder /app/node_modules/typescript ./node_modules/typescript
 COPY --from=builder /app/package.json ./package.json
+# demo-gateway-adapter.js reads the office roster straight from src/ at runtime
+COPY --from=builder /app/src/lib/office ./src/lib/office
 COPY --from=builder /app/next.config.ts ./next.config.ts
 
 EXPOSE 3000
