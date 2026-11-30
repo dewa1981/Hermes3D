@@ -2,6 +2,7 @@
 // agents from the simulation, and forwards clicks back to React.
 
 import type Phaser from "phaser";
+import { officeBrands, officeRooms } from "@/lib/office/ano99";
 
 import {
   buildCharacterFrames,
@@ -81,6 +82,7 @@ export const createPixelOfficeScene = (params: {
   PhaserLib: typeof import("phaser");
   bridge: PixelSceneBridge;
   map: PixelOfficeMap;
+  overview?: boolean;
 }): Phaser.Scene => {
   const { PhaserLib, bridge, map } = params;
   const worldWidth = map.cols * TILE;
@@ -104,9 +106,19 @@ export const createPixelOfficeScene = (params: {
       this.renderGround();
       this.renderFurniture();
       this.renderZoneLabels();
+      // Six brass nameplates along the inner face of the north wall.
+      officeBrands.forEach((brand, i) => {
+        this.add.text((9.5 + 7.7*i)*TILE, 1.85*TILE, brand, {
+          fontFamily: "system-ui, sans-serif", fontSize: "18px", fontStyle: "bold",
+          color: "#f7d774", backgroundColor: "#171719", padding: { x: 10, y: 3 },
+        }).setOrigin(0.5).setDepth(45_000).setResolution(2);
+      });
       this.setupCamera();
+      const resize = () => this.setupCamera();
+      if (params.overview) this.scale.on("resize", resize);
       this.setupPointerControls();
       this.events.once(PhaserLib.Scenes.Events.SHUTDOWN, () => {
+        this.scale.off("resize", resize);
         this.visuals.clear();
         this.sim = null;
       });
@@ -204,17 +216,20 @@ export const createPixelOfficeScene = (params: {
         if (!zoneEntry.label) continue;
         const centerX = (zoneEntry.tx + zoneEntry.tw / 2) * TILE;
         const topY = zoneEntry.ty * TILE + 44;
-        const text = this.add.text(0, 0, zoneEntry.label, {
+        const room = officeRooms.findIndex((name) => name === zoneEntry.label);
+        if (params.overview && room === -1) continue;
+        const caption = params.overview ? String(room + 1).padStart(2, "0") : zoneEntry.label;
+        const text = this.add.text(0, 0, caption, {
           fontFamily: "system-ui, sans-serif",
-          fontSize: "16px",
-          color: "#5b5346",
+          fontSize: params.overview ? "28px" : "16px",
+          fontStyle: "bold", color: "#f7d774",
         });
         text.setResolution(4);
         text.setOrigin(0.5, 0.5);
         const paddingX = 11;
         const paddingY = 5;
         const bg = this.add.graphics();
-        bg.fillStyle(0xf7f1e3, 0.92);
+        bg.fillStyle(0x111113, 0.94);
         bg.fillRoundedRect(
           -text.width / 2 - paddingX,
           -text.height / 2 - paddingY,
@@ -267,6 +282,15 @@ export const createPixelOfficeScene = (params: {
         this.minZoom(),
         MAX_ZOOM,
       );
+      if (params.overview) {
+        // Fit the occupied floor, not the grass outside it, even on a phone.
+        const fit = Math.min(this.scale.width / (50*TILE), this.scale.height / (39*TILE));
+        camera.removeBounds();
+        camera.setSize(this.scale.width, this.scale.height);
+        camera.setZoom(fit);
+        camera.centerOn(30*TILE, 21*TILE);
+        return;
+      }
       camera.setZoom(zoom);
       camera.centerOn(worldWidth / 2, worldHeight * 0.42);
     }

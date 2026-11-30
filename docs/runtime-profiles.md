@@ -30,7 +30,7 @@ ws://localhost:18789
 
 The built-in demo gateway for a no-framework office.
 
-If that gateway is not available, the office can still fall back to a seeded local `main` agent so the scene is explorable instead of dead-ending on the connect overlay.
+If that gateway is not available, the office can still fall back to the seven seeded ANO99 demo agents so the scene is explorable instead of dead-ending on the connect overlay.
 
 Typical URL:
 

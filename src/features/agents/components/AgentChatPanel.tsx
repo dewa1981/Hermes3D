@@ -176,7 +176,7 @@ const ExecApprovalCard = memo(function ExecApprovalCard({
       data-testid={`exec-approval-card-${approval.id}`}
     >
       <div className="type-meta">
-        Exec approval required
+        Perlu persetujuan eksekusi
       </div>
       <div className="mt-2 rounded-md bg-surface-3 px-2 py-1.5 shadow-2xs">
         <div className="font-mono text-[10px] font-semibold text-foreground">{approval.command}</div>
@@ -199,7 +199,7 @@ const ExecApprovalCard = memo(function ExecApprovalCard({
           disabled={disabled}
           aria-label={`Allow once for exec approval ${approval.id}`}
         >
-          Allow once
+          Izinkan sekali
         </button>
         <button
           type="button"
@@ -208,7 +208,7 @@ const ExecApprovalCard = memo(function ExecApprovalCard({
           disabled={disabled}
           aria-label={`Always allow for exec approval ${approval.id}`}
         >
-          Always allow
+          Selalu izinkan
         </button>
         <button
           type="button"
@@ -217,7 +217,7 @@ const ExecApprovalCard = memo(function ExecApprovalCard({
           disabled={disabled}
           aria-label={`Deny exec approval ${approval.id}`}
         >
-          Deny
+          Tolak
         </button>
       </div>
     </div>
@@ -307,7 +307,7 @@ const ThinkingDetailsRow = memo(function ThinkingDetailsRow({
         <ChevronRight className="h-3 w-3 shrink-0 transition group-open:rotate-90" />
         <span className="flex min-w-0 items-center gap-2">
           <span className="font-mono text-[10px] font-medium tracking-[0.02em]">
-            Thinking (internal)
+            Penalaran (internal)
           </span>
           {typeof durationMs === "number" ? (
             <span className="inline-flex items-center gap-1 font-mono text-[10px] font-medium tracking-[0.02em] text-muted-foreground/80">
@@ -359,7 +359,7 @@ const UserMessageCard = memo(function UserMessageCard({
     <div className="ui-chat-user-card w-full max-w-[70ch] self-end overflow-hidden rounded-[var(--radius-small)] bg-[color:var(--chat-user-bg)]">
       <div className="flex items-center justify-between gap-3 bg-[color:var(--chat-user-header-bg)] px-3 py-2 dark:px-3.5 dark:py-2.5">
         <div className="type-meta min-w-0 truncate font-mono text-foreground/90">
-          You
+          Anda
         </div>
         {typeof timestampMs === "number" ? (
           <time className="type-meta shrink-0 rounded-md bg-surface-3 px-2 py-0.5 font-mono text-muted-foreground/70">
@@ -442,7 +442,7 @@ const AssistantMessageCard = memo(function AssistantMessageCard({
             data-testid="agent-typing-indicator"
           >
             <span className="font-mono text-[10px] font-medium tracking-[0.02em]">
-              Thinking
+              Penalaran
             </span>
             <span className="typing-dots" aria-hidden="true">
               <span />
@@ -460,7 +460,7 @@ const AssistantMessageCard = memo(function AssistantMessageCard({
                 data-testid="agent-typing-indicator"
               >
                 <span className="font-mono text-[10px] font-medium tracking-[0.02em]">
-                  Thinking
+                  Penalaran
                 </span>
                 <span className="typing-dots" aria-hidden="true">
                   <span />
@@ -554,7 +554,7 @@ const AssistantIntroCard = memo(function AssistantIntroCard({
         <div className="ui-chat-assistant-card mt-2">
           <div className="text-[14px] leading-[1.65] text-foreground">{title}</div>
           <div className="mt-2 font-mono text-[10px] tracking-[0.03em] text-muted-foreground/80">
-            Try describing a task, bug, or question to get started.
+            Jelaskan tugas, masalah, atau pertanyaan untuk memulai.
           </div>
         </div>
       </div>
@@ -795,7 +795,7 @@ const AgentChatTranscript = memo(function AgentChatTranscript({
                 className="shrink-0 rounded-md border border-border/70 bg-surface-3 px-3 py-1.5 font-mono text-[12px] font-medium tracking-[0.02em] text-foreground transition hover:bg-surface-2"
                 onClick={onLoadMoreHistory}
               >
-                Load more
+                Muat lagi
               </button>
             </div>
           ) : null}
@@ -857,9 +857,9 @@ const AgentChatTranscript = memo(function AgentChatTranscript({
             setPinned(true);
             scrollChatToBottom();
           }}
-          aria-label="Jump to latest"
+          aria-label="Ke pesan terbaru"
         >
-          Jump to latest
+          Ke pesan terbaru
         </button>
       ) : null}
     </div>
@@ -981,7 +981,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
             ? "This browser does not support microphone recording."
             : null;
   const modelSelectedLabel = useMemo(() => {
-    if (modelOptions.length === 0) return "No models found";
+    if (modelOptions.length === 0) return "Model tidak ditemukan";
     return modelOptions.find((option) => option.value === modelValue)?.label ?? modelValue;
   }, [modelOptions, modelValue]);
   const modelSelectWidthCh = Math.max(11, Math.min(44, modelSelectedLabel.length + 6));
@@ -1021,7 +1021,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
               }}
             >
               {modelOptions.length === 0 ? (
-                <option value="">No models found</option>
+                <option value="">Model tidak ditemukan</option>
               ) : null}
               {modelOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -1034,7 +1034,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
             <InlineHoverTooltip text="Select reasoning effort">
               <select
                 className="ui-input ui-control-important h-6 rounded-md border-white/10 px-1.5 text-[10px] font-semibold text-white"
-                aria-label="Thinking"
+                aria-label="Penalaran"
                 value={thinkingValue}
                 style={{ ...CHAT_SELECT_STYLE, width: `${thinkingSelectWidthCh}ch` }}
                 onChange={(event) => {
@@ -1058,7 +1058,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
           <button
             type="button"
             role="switch"
-            aria-label="Show tool calls"
+            aria-label="Tampilkan panggilan alat"
             aria-checked={toolCallingEnabled}
             className={`inline-flex h-5 items-center rounded-sm border px-1.5 font-mono text-[10px] tracking-[0.01em] transition ${
               toolCallingEnabled
@@ -1067,12 +1067,12 @@ const AgentChatComposer = memo(function AgentChatComposer({
             }`}
             onClick={() => onToolCallingToggle(!toolCallingEnabled)}
           >
-            Tools
+            Alat
           </button>
           <button
             type="button"
             role="switch"
-            aria-label="Show thinking"
+            aria-label="Tampilkan penalaran"
             aria-checked={showThinkingTraces}
             className={`inline-flex h-5 items-center rounded-sm border px-1.5 font-mono text-[10px] tracking-[0.01em] transition ${
               showThinkingTraces
@@ -1081,7 +1081,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
             }`}
             onClick={() => onThinkingTracesToggle(!showThinkingTraces)}
           >
-            Thinking
+            Penalaran
           </button>
         </div>
       </div>
@@ -1095,7 +1095,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
             <div
               className="min-w-0 max-w-full space-y-1 overflow-hidden"
               data-testid="queued-messages-bar"
-              aria-label="Queued messages"
+              aria-label="Pesan dalam antrean"
             >
               {queuedMessages.map((queuedMessage, index) => (
                 <div
@@ -1103,7 +1103,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
                   className="flex w-full min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-md border border-border/70 bg-card/80 px-2 py-1 text-[11px] text-foreground"
                 >
                   <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                    Queued
+                    Mengantre
                   </span>
                   <span
                     className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
@@ -1141,7 +1141,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
               disabled
               className="ui-btn-primary ui-btn-send invisible px-3 py-2 font-mono text-[12px] font-medium tracking-[0.02em]"
             >
-              Send
+              Kirim
             </button>
           </div>
         ) : null}
@@ -1209,19 +1209,19 @@ const AgentChatComposer = memo(function AgentChatComposer({
             className="chat-composer-input min-h-[64px] flex-1 resize-none border-0 bg-transparent px-0 py-1 text-[15px] leading-6 text-foreground outline-none shadow-none transition placeholder:text-muted-foreground/65 focus:outline-none focus-visible:outline-none focus-visible:ring-0"
             onChange={onChange}
             onKeyDown={onKeyDown}
-            placeholder="type a message"
+            placeholder="Ketik pesan"
           />
           <button
             className="rounded-md border border-border/70 bg-surface-3 px-2.5 py-2 font-mono text-[11px] font-medium tracking-[0.02em] text-white transition hover:bg-surface-2 hover:text-white disabled:cursor-not-allowed disabled:border-border/30 disabled:bg-muted/20 disabled:text-muted-foreground"
             type="button"
             onClick={() => attachmentInputRef.current?.click()}
             disabled={!canSend}
-            aria-label="Attach files"
-            title="Attach files"
+            aria-label="Lampirkan berkas"
+            title="Lampirkan berkas"
           >
             <span className="inline-flex items-center gap-1.5">
               <Paperclip className="h-3.5 w-3.5" />
-              <span>Attach</span>
+              <span>Lampirkan</span>
             </span>
           </button>
           {voiceEnabled ? (
@@ -1235,8 +1235,8 @@ const AgentChatComposer = memo(function AgentChatComposer({
               onClick={onVoiceToggle}
               disabled={voiceDisabled}
               data-testid="agent-voice-toggle"
-              aria-label={voiceRecording ? "Stop voice recording" : "Start voice recording"}
-              title={voiceRecording ? "Stop voice recording" : "Start voice recording"}
+              aria-label={voiceRecording ? "Hentikan rekaman" : "Mulai rekaman"}
+              title={voiceRecording ? "Hentikan rekaman" : "Mulai rekaman"}
             >
               <span className="inline-flex items-center gap-1.5">
                 {voiceRecording ? <Square className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -1263,7 +1263,7 @@ const AgentChatComposer = memo(function AgentChatComposer({
             onClick={onSend}
             disabled={sendDisabled}
           >
-            Send
+            Kirim
           </button>
         </div>
       </div>
@@ -1655,7 +1655,7 @@ export const AgentChatPanel = ({
                 className="nodrag ui-btn-icon ui-btn-icon-xs agent-avatar-shuffle-btn absolute bottom-0 right-0"
                 style={{ "--ui-btn-icon-size": "1.1rem" } as React.CSSProperties}
                 type="button"
-                aria-label="Customize avatar"
+                aria-label="Ubah avatar"
                 data-testid="agent-avatar-customize"
                 onClick={(event) => {
                   event.preventDefault();
@@ -1675,7 +1675,7 @@ export const AgentChatPanel = ({
                       <input
                         ref={renameInputRef}
                         className="ui-input agent-rename-input h-8 min-w-0 flex-1 rounded-md px-2 text-[12px] font-semibold text-foreground"
-                        aria-label="Edit agent name"
+                        aria-label="Edit nama agen"
                         data-testid="agent-rename-input"
                         value={renameDraft}
                         disabled={renameSaving}
@@ -1688,7 +1688,7 @@ export const AgentChatPanel = ({
                       <button
                         className="ui-btn-icon ui-btn-icon-sm agent-rename-control"
                         type="button"
-                        aria-label="Save agent name"
+                        aria-label="Simpan nama agen"
                         data-testid="agent-rename-save"
                         onClick={() => {
                           void submitRename();
@@ -1700,7 +1700,7 @@ export const AgentChatPanel = ({
                       <button
                         className="ui-btn-icon ui-btn-icon-sm agent-rename-control"
                         type="button"
-                        aria-label="Cancel agent rename"
+                        aria-label="Batalkan perubahan nama"
                         data-testid="agent-rename-cancel"
                         onClick={cancelRename}
                         disabled={renameSaving}
@@ -1717,7 +1717,7 @@ export const AgentChatPanel = ({
                         <button
                           className="ui-btn-icon ui-btn-icon-xs agent-rename-control shrink-0"
                           type="button"
-                          aria-label="Rename agent"
+                          aria-label="Ganti nama agen"
                           data-testid="agent-rename-toggle"
                           onClick={beginRename}
                         >
@@ -1740,8 +1740,8 @@ export const AgentChatPanel = ({
                 className="nodrag ui-btn-icon ui-btn-icon-sm shrink-0"
                 type="button"
                 data-testid="agent-settings-toggle"
-                aria-label="Open behavior"
-                title="Open behavior"
+                aria-label="Buka pengaturan perilaku"
+                title="Buka pengaturan perilaku"
                 onClick={onOpenSettings}
               >
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1751,8 +1751,8 @@ export const AgentChatPanel = ({
               className="nodrag inline-flex items-center whitespace-nowrap rounded border border-[color:var(--status-approval-border)] bg-[color:var(--status-approval-bg)] px-2 py-0.5 font-mono text-[9px] font-medium tracking-[0.02em] text-white transition hover:bg-[color:var(--status-approval-bg)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               type="button"
               data-testid="agent-new-session-toggle"
-              aria-label="Start new session"
-              title="Start new session"
+              aria-label="Mulai sesi baru"
+              title="Mulai sesi baru"
               onClick={() => {
                 void handleNewSession();
               }}

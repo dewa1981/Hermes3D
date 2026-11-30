@@ -8,35 +8,8 @@ const ADAPTER_PORT = parseInt(process.env.DEMO_ADAPTER_PORT || "18789", 10);
 const MAIN_KEY = "main";
 const MODELS = [{ id: "demo/mock-office", name: "Mock Office", provider: "demo" }];
 
-const agents = new Map([
-  [
-    "demo-orchestrator",
-    {
-      id: "demo-orchestrator",
-      name: "Avery",
-      role: "Orchestrator",
-      workspace: "/demo/orchestrator",
-    },
-  ],
-  [
-    "demo-researcher",
-    {
-      id: "demo-researcher",
-      name: "Mika",
-      role: "Research",
-      workspace: "/demo/research",
-    },
-  ],
-  [
-    "demo-builder",
-    {
-      id: "demo-builder",
-      name: "Rune",
-      role: "Builder",
-      workspace: "/demo/builder",
-    },
-  ],
-]);
+const roster = require("../src/lib/office/ano99-demo.json");
+const agents = new Map(roster.map((agent) => [agent.id, { ...agent }]));
 
 const files = new Map();
 const sessionSettings = new Map();
@@ -92,27 +65,12 @@ function agentListPayload() {
 function buildDemoReply(agent, message) {
   const normalized = message.trim();
   const compactMessage = normalized.replace(/\s+/g, " ").trim();
-  const greetingOnly = /^(hi|hello|hey|yo|sup|what'?s up|how are you)[!.? ]*$/i.test(compactMessage);
-  const opening =
-    agent.role === "Orchestrator"
-      ? `${agent.name} here. Demo office is live and the team is synced.`
-      : `${agent.name} checking in from the ${agent.role.toLowerCase()} desk.`;
-  if (greetingOnly) {
-    return agent.role === "Orchestrator"
-      ? `${opening} I can coordinate the room, sketch a plan, or hand work to Research and Builder.`
-      : `${opening} Give me a concrete task and I will respond in-character with a focused next step.`;
+  const opening = `Saya ${agent.name} dari tim ${agent.role}.`;
+  if (/^(halo|hai|pagi|siang|sore|malam|hi|hello)[!.? ]*$/i.test(compactMessage)) {
+    return `${opening} Ada yang bisa saya bantu?`;
   }
-  const focusLine =
-    compactMessage.length > 160
-      ? `${compactMessage.slice(0, 160).trimEnd()}...`
-      : compactMessage;
-  const action =
-    agent.role === "Research"
-      ? "I would turn this into source checks, constraints, and follow-up questions."
-      : agent.role === "Builder"
-        ? "I would translate this into implementation steps, edge cases, and validation."
-        : "I would route the work, keep the team aligned, and summarize the next move.";
-  return `${opening} Focus: ${focusLine}. ${action}`;
+  const focus = compactMessage.length > 160 ? `${compactMessage.slice(0, 160)}…` : compactMessage;
+  return `${opening} Saya mencatat tugas “${focus}”. Ini balasan simulasi kantor, bukan eksekusi tugas nyata.`;
 }
 
 async function handleMethod(method, params, id, sendEvent) {
@@ -206,6 +164,12 @@ async function handleMethod(method, params, id, sendEvent) {
     case "cron.list":
       return resOk(id, { jobs: [] });
 
+    // Demo uses Studio's local task board; it is not a remote task manager.
+    case "tasks.list":
+    case "tasks.create":
+    case "tasks.update":
+    case "tasks.delete":
+      return resErr(id, "METHOD_NOT_FOUND", `Metode ${method} tidak tersedia di gateway demo.`);
     case "cron.add":
     case "cron.run":
     case "cron.remove":

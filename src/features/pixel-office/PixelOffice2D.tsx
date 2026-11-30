@@ -5,6 +5,7 @@
 // settings modal, and agent context menu.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Boxes, Settings2, UserPlus, X } from "lucide-react";
 
 import { SettingsPanel } from "@/features/office/components/panels/SettingsPanel";
@@ -29,6 +30,9 @@ type ContextMenuState = {
 };
 
 export type PixelOffice2DProps = {
+  overview?: boolean;
+  deskSettings?: boolean;
+  onDeskSettingsClose?: () => void;
   agents: OfficeAgent[];
   animationState?: OfficeAnimationState | null;
   streamingTextByAgentId?: Record<string, string | null>;
@@ -81,6 +85,7 @@ export type PixelOffice2DProps = {
 export function PixelOffice2D(props: PixelOffice2DProps) {
   const {
     agents,
+    overview = false,
     animationState = null,
     streamingTextByAgentId = {},
     renderMode,
@@ -101,6 +106,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
   const gameRef = useRef<import("phaser").Game | null>(null);
   const bridgeRef = useRef<PixelSceneBridge | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const closeSettings = () => { setSettingsOpen(false); props.onDeskSettingsClose?.(); };
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
 
   const map = useMemo(() => buildHermesHqMap(), []);
@@ -166,11 +172,12 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
         "@/features/pixel-office/scene/PixelOfficeScene"
       );
       if (canceled || !rootRef.current) return;
-      const scene = createPixelOfficeScene({ PhaserLib, bridge, map });
+      const scene = createPixelOfficeScene({ PhaserLib, bridge, map, overview });
       const game = new PhaserLib.Game({
         type: PhaserLib.AUTO,
         parent: rootRef.current,
-        backgroundColor: "#b5dc9c",
+        backgroundColor: "#202823",
+        transparent: overview,
         scene: [scene],
         render: {
           antialias: false,
@@ -190,7 +197,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
       gameRef.current?.destroy(true);
       gameRef.current = null;
     };
-  }, [bridge, map]);
+  }, [bridge, map, overview]);
 
   const contextAgent = contextMenu
     ? (agents.find((agent) => agent.id === contextMenu.agentId) ?? null)
@@ -201,9 +208,10 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
   const errorCount = agents.filter((agent) => agent.status === "error").length;
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#6fb544]">
+    <div className="relative h-full w-full overflow-hidden" style={{background: overview ? "transparent" : "#202823"}}>
       <div className="absolute inset-0" ref={rootRef} />
 
+      {!overview && <>
       {/* Office title — top left. */}
       <div className="absolute top-3 left-3 z-20 flex items-center gap-2 select-none">
         <div className="rounded-md border border-black/25 bg-[#11131c]/85 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-100 backdrop-blur-sm">
@@ -213,13 +221,13 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
           2D PIXEL
         </div>
         <div className="flex items-center gap-2 rounded-md border border-black/25 bg-[#11131c]/70 px-2 py-1.5 text-[10px] font-mono backdrop-blur-sm">
-          <span className="text-emerald-300/85">{workingCount} working</span>
+          <span className="text-emerald-300/85">{workingCount} bekerja</span>
           <span className="text-white/25">·</span>
-          <span className="text-amber-300/85">{idleCount} idle</span>
+          <span className="text-amber-300/85">{idleCount} siaga</span>
           {errorCount > 0 ? (
             <>
               <span className="text-white/25">·</span>
-              <span className="text-rose-300/85">{errorCount} error</span>
+              <span className="text-rose-300/85">{errorCount} bermasalah</span>
             </>
           ) : null}
         </div>
@@ -230,11 +238,11 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
         {onAddAgent ? (
           <button
             onClick={onAddAgent}
-            title="Add agent"
+            title="Tambah agen"
             className="flex h-7 items-center justify-center gap-1 rounded-md border border-cyan-500/35 bg-[#071018]/92 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200 transition-all backdrop-blur-sm hover:border-cyan-400/55 hover:text-white"
           >
             <UserPlus size={12} />
-            <span>Add</span>
+            <span>Tambah</span>
           </button>
         ) : null}
         <div
@@ -251,7 +259,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
         </div>
         <button
           onClick={() => onRenderModeChange("3d")}
-          title="Switch to the 3D office"
+          title="Beralih ke kantor 3D"
           className="flex h-7 items-center justify-center gap-1 rounded-md border border-white/15 bg-[#11131c]/85 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/75 transition-all backdrop-blur-sm hover:border-cyan-400/45 hover:text-cyan-100"
         >
           <Boxes size={12} />
@@ -259,7 +267,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
         </button>
         <button
           onClick={() => setSettingsOpen(true)}
-          title="Studio settings"
+          title="Pengaturan kantor"
           className={`flex h-7 w-7 items-center justify-center rounded-md border transition-all backdrop-blur-sm ${
             settingsOpen
               ? "border-amber-500/50 bg-amber-500/30 text-amber-300"
@@ -273,10 +281,11 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
       {/* Controls hint — bottom center (event console and chat own the corners). */}
       <div className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 pointer-events-none select-none">
         <div className="rounded-full bg-black/50 px-3 py-1 text-[10px] font-mono text-white/55 backdrop-blur-sm">
-          drag to pan · scroll to zoom · click an agent to chat
+          geser untuk menjelajah · gulir untuk zoom · pilih agen untuk mengobrol
         </div>
       </div>
 
+      </>}
       {/* Agent context menu. */}
       {contextMenu && contextAgent ? (
         <>
@@ -302,7 +311,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
                 onAgentChatSelect?.(contextMenu.agentId);
               }}
             >
-              Open chat
+              Buka obrolan
             </button>
             {onAgentEdit ? (
               <button
@@ -312,7 +321,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
                   onAgentEdit(contextMenu.agentId);
                 }}
               >
-                Edit agent
+                Edit agen
               </button>
             ) : null}
             {onAgentDelete ? (
@@ -323,7 +332,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
                   onAgentDelete(contextMenu.agentId);
                 }}
               >
-                Delete agent
+                Hapus agen
               </button>
             ) : null}
           </div>
@@ -331,23 +340,23 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
       ) : null}
 
       {/* Studio settings modal (same panel the 3D office uses). */}
-      {settingsOpen ? (
-        <div className="absolute inset-0 z-30 flex items-start justify-end overflow-y-auto bg-black/35 p-4 backdrop-blur-[1px]">
+      {settingsOpen || props.deskSettings ? createPortal(
+        <div role="dialog" aria-label="Pengaturan kantor" className="fixed inset-0 z-50 flex items-start justify-end overflow-y-auto bg-black/35 p-4 backdrop-blur-[1px]">
           <div className="flex max-h-[calc(100vh-2rem)] w-full max-w-sm flex-col overflow-hidden rounded-xl border border-cyan-500/20 bg-[#05090d]/95 shadow-2xl">
             <div className="flex items-start justify-between border-b border-cyan-500/10 px-4 py-3">
               <div>
                 <div className="font-mono text-[10px] font-semibold tracking-[0.28em] text-cyan-300/75">
-                  STUDIO SETTINGS
+                  PENGATURAN KANTOR
                 </div>
                 <div className="mt-1 text-[11px] text-white/45">
-                  Customize the office banner and spoken replies across the app.
+                  Atur spanduk kantor dan balasan suara.
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => setSettingsOpen(false)}
+                onClick={closeSettings}
                 className="flex h-7 w-7 items-center justify-center rounded-md border border-cyan-500/10 bg-black/20 text-cyan-100/70 transition-colors hover:border-cyan-400/30 hover:text-cyan-100"
-                aria-label="Close studio settings"
+                aria-label="Tutup pengaturan kantor"
               >
                 <X size={12} />
               </button>
@@ -363,7 +372,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
                 activeAdapterType={props.activeAdapterType}
                 onGatewayDisconnect={() => {
                   props.onGatewayDisconnect?.();
-                  setSettingsOpen(false);
+                  closeSettings();
                 }}
                 onGatewayConnect={() => {
                   props.onGatewayConnect?.();
@@ -375,7 +384,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
                 }
                 onOpenOnboarding={() => {
                   props.onOpenOnboarding?.();
-                  setSettingsOpen(false);
+                  closeSettings();
                 }}
                 officeTitle={officeTitle}
                 officeTitleLoaded={officeTitleLoaded}
@@ -421,7 +430,7 @@ export function PixelOffice2D(props: PixelOffice2DProps) {
               />
             </div>
           </div>
-        </div>
+        </div>, document.body
       ) : null}
     </div>
   );

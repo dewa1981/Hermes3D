@@ -72,14 +72,14 @@ describe("AgentChatPanel controls", () => {
     );
 
     expect(screen.getByLabelText("Model")).toBeInTheDocument();
-    expect(screen.getByLabelText("Thinking")).toBeInTheDocument();
+    expect(screen.getByLabelText("Penalaran")).toBeInTheDocument();
     expect(screen.queryByDisplayValue("Agent One")).not.toBeInTheDocument();
     expect(screen.getByTestId("agent-rename-toggle")).toBeInTheDocument();
-    expect(screen.getByLabelText("Rename agent")).toBeInTheDocument();
+    expect(screen.getByLabelText("Ganti nama agen")).toBeInTheDocument();
     expect(screen.getByTestId("agent-new-session-toggle")).toBeInTheDocument();
-    expect(screen.getByLabelText("Start new session")).toBeInTheDocument();
+    expect(screen.getByLabelText("Mulai sesi baru")).toBeInTheDocument();
     expect(screen.getByTestId("agent-settings-toggle")).toBeInTheDocument();
-    expect(screen.getByLabelText("Open behavior")).toBeInTheDocument();
+    expect(screen.getByLabelText("Buka pengaturan perilaku")).toBeInTheDocument();
     expect(screen.queryByText("Inspect")).not.toBeInTheDocument();
   });
 
@@ -273,7 +273,7 @@ describe("AgentChatPanel controls", () => {
       })
     );
 
-    fireEvent.change(screen.getByLabelText("Thinking"), {
+    fireEvent.change(screen.getByLabelText("Penalaran"), {
       target: { value: "high" },
     });
     expect(onThinkingChange).toHaveBeenCalledWith("high");
@@ -349,9 +349,9 @@ describe("AgentChatPanel controls", () => {
       })
     );
 
-    const textarea = screen.getByPlaceholderText("type a message");
+    const textarea = screen.getByPlaceholderText("Ketik pesan");
     fireEvent.change(textarea, { target: { value: "follow up" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    fireEvent.click(screen.getByRole("button", { name: "Kirim" }));
 
     expect(onSend).toHaveBeenCalledWith("follow up", []);
   });
@@ -431,7 +431,7 @@ describe("AgentChatPanel controls", () => {
     );
 
     expect(screen.getByTestId("agent-typing-indicator")).toBeInTheDocument();
-    expect(within(screen.getByTestId("agent-typing-indicator")).getByText("Thinking")).toBeInTheDocument();
+    expect(within(screen.getByTestId("agent-typing-indicator")).getByText("Penalaran")).toBeInTheDocument();
   });
 
   it("shows_thinking_indicator_after_stream_starts", () => {
@@ -459,7 +459,7 @@ describe("AgentChatPanel controls", () => {
     );
 
     expect(screen.getByTestId("agent-typing-indicator")).toBeInTheDocument();
-    expect(within(screen.getByTestId("agent-typing-indicator")).getByText("Thinking")).toBeInTheDocument();
+    expect(within(screen.getByTestId("agent-typing-indicator")).getByText("Penalaran")).toBeInTheDocument();
   });
 
   it("does_not_render_duplicate_typing_indicator_when_internal_thinking_is_visible", () => {
@@ -486,7 +486,7 @@ describe("AgentChatPanel controls", () => {
     );
 
     expect(screen.queryByTestId("agent-typing-indicator")).not.toBeInTheDocument();
-    expect(screen.getByText("Thinking (internal)")).toBeInTheDocument();
+    expect(screen.getByText("Penalaran (internal)")).toBeInTheDocument();
   });
 
   it("renders thinking row collapsed by default", () => {
@@ -512,7 +512,7 @@ describe("AgentChatPanel controls", () => {
       })
     );
 
-    const details = screen.getByText("Thinking (internal)").closest("details");
+    const details = screen.getByText("Penalaran (internal)").closest("details");
     expect(details).toBeTruthy();
     expect(details).not.toHaveAttribute("open");
   });
@@ -538,7 +538,7 @@ describe("AgentChatPanel controls", () => {
       })
     );
 
-    const textarea = screen.getByPlaceholderText("type a message") as HTMLTextAreaElement;
+    const textarea = screen.getByPlaceholderText("Ketik pesan") as HTMLTextAreaElement;
     fireEvent.change(textarea, { target: { value: "hello world" } });
     expect(textarea.value).toBe("hello world");
 
@@ -601,7 +601,7 @@ describe("AgentChatPanel controls", () => {
       })
     );
 
-    const textarea = screen.getByPlaceholderText("type a message");
+    const textarea = screen.getByPlaceholderText("Ketik pesan");
     fireEvent.change(textarea, { target: { value: "draft text" } });
 
     fireEvent.keyDown(textarea, {

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "demo-orchestrator",
+    "name": "Chokdi",
+    "role": "Lead Orchestrator",
+    "workspace": "/demo/chokdi"
+  },
+  {
+    "id": "demo-konten",
+    "name": "Mila",
+    "role": "Konten",
+    "workspace": "/demo/mila"
+  },
+  {
+    "id": "demo-builder",
+    "name": "Lila",
+    "role": "Desain",
+    "workspace": "/demo/lila"
+  },
+  {
+    "id": "demo-seo",
+    "name": "Dewi",
+    "role": "SEO",
+    "workspace": "/demo/dewi"
+  },
+  {
+    "id": "demo-ops",
+    "name": "Ucok",
+    "role": "Operasional",
+    "workspace": "/demo/ucok"
+  },
+  {
+    "id": "demo-admin",
+    "name": "Patty",
+    "role": "Admin",
+    "workspace": "/demo/patty"
+  },
+  {
+    "id": "demo-researcher",
+    "name": "Suhu",
+    "role": "Riset",
+    "workspace": "/demo/suhu"
+  }
+]

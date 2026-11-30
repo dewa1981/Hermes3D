@@ -8,10 +8,12 @@ import {
   useRef,
   useState,
 } from "react";
+import demoRoster from "@/lib/office/ano99-demo.json";
 import { useRouter } from "next/navigation";
 import { MessageSquare, ChevronDown, ChevronLeft, ChevronRight, Mic } from "lucide-react";
 import { RetroOffice3D } from "@/features/retro-office/RetroOffice3D";
 import type { OfficeAgent } from "@/features/retro-office/core/types";
+import { AnoOfficeDesk } from "@/features/office/components/AnoOfficeDesk";
 import { PixelOffice2D } from "@/features/pixel-office/PixelOffice2D";
 import {
   resolveInitialOfficeRenderMode,
@@ -227,36 +229,12 @@ const ITEMS = [
 ];
 const GYM_WORKOUT_LATCH_MS = 60_000;
 const MAIN_AGENT_ID = "main";
-const DEMO_MAIN_SESSION_KEY = buildAgentMainSessionKey(MAIN_AGENT_ID, "main");
-const createDemoMainAgentSeed = (): {
-  agentId: string;
-  name: string;
-  runtimeName: string;
-  identityName: string;
-  sessionDisplayName: string;
-  role: string;
-  sessionKey: string;
-  avatarSeed: string;
-  avatarProfile: AgentAvatarProfile;
-  model: string;
-  thinkingLevel: string;
-  toolCallingEnabled: boolean;
-  showThinkingTraces: boolean;
-} => ({
-  agentId: MAIN_AGENT_ID,
-  name: "Main",
-  runtimeName: "Hermes3D Demo",
-  identityName: "Main",
-  sessionDisplayName: "Main",
-  role: "assistant",
-  sessionKey: DEMO_MAIN_SESSION_KEY,
-  avatarSeed: MAIN_AGENT_ID,
-  avatarProfile: createDefaultAgentAvatarProfile(MAIN_AGENT_ID),
-  model: "demo/main",
-  thinkingLevel: "medium",
-  toolCallingEnabled: false,
-  showThinkingTraces: false,
-});
+const createDemoAgents = () => demoRoster.map(({ id, name, role }) => ({
+  agentId: id, name, role, runtimeName: name, identityName: name, sessionDisplayName: name,
+  sessionKey: buildAgentMainSessionKey(id, "main"), avatarSeed: id,
+  avatarProfile: createDefaultAgentAvatarProfile(id), model: "demo/mock-office",
+  thinkingLevel: "medium", toolCallingEnabled: false, showThinkingTraces: false,
+}));
 const MAX_HERMES_LOG_ENTRIES = 200;
 const MAX_HERMES_AGENT_OUTPUT_LINES = 12;
 const OFFICE_DANCE_MS = 60_000;
@@ -907,7 +885,7 @@ export function OfficeScreen({
 }: OfficeScreenProps) {
   // Patch Hermes Phase 2: avoid useSearchParams() at component root — it
   // suspends during hydration in Next.js dev mode and keeps the parent
-  // Suspense fallback stuck on "Loading...". Use a sync useMemo so
+  // Suspense fallback stuck on "Memuat…". Use a sync useMemo so
   // debugEnabled is stable across renders (state+useEffect caused a
   // re-render cascade through downstream useCallbacks).
   const debugEnabled = useMemo(() => {
@@ -1067,6 +1045,9 @@ export function OfficeScreen({
   // The office has a single floor — Hermes.
   const activeFloorId = DEFAULT_ACTIVE_FLOOR_ID;
   const [gatewayModels, setGatewayModels] = useState<GatewayModelChoice[]>([]);
+  const [overview, setOverview] = useState(true);
+  const [deskSettings, setDeskSettings] = useState(false);
+  const openOfficePanel = (tab: HQSidebarTab) => { setActiveSidebarTab(tab); setSidebarOpen(true); };
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [marketplaceOpen, setMarketplaceOpen] = useState(false);
   // Office renderer preference (3D immersive vs. 2D pixel). Resolved after
@@ -2443,23 +2424,12 @@ export function OfficeScreen({
     [requestAgentHistoryRefresh],
   );
 
-  // Local patch (2026-08-27): the demo-adapter placeholder seed below sets
-  // agentsLoaded=true while disconnected, so when the (auto-)connect lands a
-  // moment later this effect used to skip hydration and the office stayed
-  // stuck on the lone "Main" placeholder. When connected and the fleet is
-  // still exactly that placeholder, force one reload per connection.
-  const demoPlaceholderReloadRef = useRef(false);
+  // On (re)connect the gateway is authoritative, even if a local seed was shown.
+  const previousConnection = useRef(false);
   useEffect(() => {
-    if (status !== "connected") {
-      demoPlaceholderReloadRef.current = false;
-      return;
-    }
-    const onlyDemoPlaceholder =
-      state.agents.length === 1 && state.agents[0]?.agentId === MAIN_AGENT_ID;
-    const shouldRecoverFromPlaceholder =
-      onlyDemoPlaceholder && !demoPlaceholderReloadRef.current;
-    if (agentsLoaded && !shouldRecoverFromPlaceholder) return;
-    if (shouldRecoverFromPlaceholder) demoPlaceholderReloadRef.current = true;
+    const justConnected = status === "connected" && !previousConnection.current;
+    previousConnection.current = status === "connected";
+    if (status !== "connected" || (agentsLoaded && !justConnected)) return;
     void loadAgents({ forceSettings: true });
   }, [agentsLoaded, loadAgents, state.agents, status]);
 
@@ -2489,7 +2459,7 @@ export function OfficeScreen({
       setLoading(false);
       if (stateRef.current.agents.length === 0) {
         if (selectedAdapterType === "demo") {
-          hydrateAgents([createDemoMainAgentSeed()], MAIN_AGENT_ID);
+          hydrateAgents(createDemoAgents(), demoRoster[0].id);
           setAgentsLoaded(true);
         } else {
           setAgentsLoaded(false);
@@ -2509,7 +2479,7 @@ export function OfficeScreen({
     if (selectedAdapterType !== "demo") return;
     if (status !== "disconnected") return;
     if (state.agents.length > 0) return;
-    hydrateAgents([createDemoMainAgentSeed()], MAIN_AGENT_ID);
+    hydrateAgents(createDemoAgents(), demoRoster[0].id);
     setAgentsLoaded(true);
   }, [hydrateAgents, selectedAdapterType, state.agents.length, status]);
 
@@ -2535,7 +2505,7 @@ export function OfficeScreen({
         [
           {
             id: agent.agentId,
-            name: agent.name || "Agent",
+            name: agent.name || "Agen",
             text: previewText,
             ts: previewTs,
             kind: "reply" as const,
@@ -2577,7 +2547,7 @@ export function OfficeScreen({
                 [
                   {
                     id: agentId,
-                    name: agent.name || "Agent",
+                    name: agent.name || "Agen",
                     text,
                     ts: Date.now(),
                     kind: "status" as const,
@@ -2924,7 +2894,12 @@ export function OfficeScreen({
     enabled: runtimeSupportsSkills,
     agents: state.agents,
   });
-  const animationNowMs = Date.now();
+  // A stable clock avoids recomputing all hold maps on every React render.
+  const [animationNowMs, setAnimationNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const clock = window.setInterval(() => setAnimationNowMs(Date.now()), 1000);
+    return () => window.clearInterval(clock);
+  }, []);
   const officeAnimationState = useMemo(() => {
     const base = buildOfficeAnimationState({
       state: officeTriggerState,
@@ -4060,7 +4035,7 @@ export function OfficeScreen({
 
     for (const agent of state.agents) {
       lines.push("");
-      lines.push(`[${agent.agentId}] ${agent.name || "Agent"}`);
+      lines.push(`[${agent.agentId}] ${agent.name || "Agen"}`);
       lines.push(
         `status=${agent.status} runId=${agent.runId ?? "-"} session=${agent.sessionKey}`,
       );
@@ -4461,58 +4436,22 @@ export function OfficeScreen({
     state.error?.trim() ||
     "Connected to the gateway, but no agents were loaded into the office.";
 
-  return (
-    <main className="relative h-full w-full overflow-hidden bg-black">
-      {showGatewayLoadingOverlay ? (
-        <div
-          className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-[#120a05]/76"
-          aria-label="Connecting to runtime"
-          role="status"
-        >
-          <div className="rounded-xl border border-amber-700/45 bg-[#1a1008] px-8 py-6 shadow-2xl">
-            <RunningAvatarLoader
-              size={28}
-              trackWidth={76}
-              label="Connecting to your runtime..."
-              labelClassName="text-amber-100/80"
-            />
-          </div>
-        </div>
-      ) : null}
-      {showGatewayConnectOverlay ? (
-        <div className="pointer-events-auto absolute inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#120a05]/76 px-4 py-10">
-          <div className="mb-10 w-full max-w-[860px] rounded-2xl border border-amber-900/55 bg-[#120a05]/98 p-3 shadow-2xl">
-            <GatewayConnectScreen
-              renderMode={officeRenderMode}
-              onRenderModeChange={handleOfficeRenderModeChange}
-              gatewayUrl={gatewayUrl}
-              token={token}
-              selectedAdapterType={selectedAdapterType}
-              activeAdapterType={activeAdapterType}
-              localGatewayDefaults={localGatewayDefaults}
-              status={status}
-              error={gatewayError}
-              onGatewayUrlChange={setGatewayUrl}
-              onTokenChange={setToken}
-              onAdapterTypeChange={setSelectedAdapterType}
-              onUseLocalDefaults={useLocalGatewayDefaults}
-              onConnect={() => void connect()}
-            />
-          </div>
-        </div>
-      ) : null}
-      <section className="relative h-full min-h-0 min-w-0 overflow-hidden">
+  const scene = (
+    <section className="relative h-full min-h-0 min-w-0 overflow-hidden">
         {!officeSceneReady ? (
         <div
           className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#1c1208_0%,#0d0804_70%)]"
           aria-hidden
         >
           <p className="select-none font-mono text-xs tracking-[0.4em] text-amber-100/25">
-            HERMES3D
+            ANO99 VIRTUAL OFFICE
           </p>
         </div>
-        ) : officeRenderMode === "2d" ? (
+        ) : overview || officeRenderMode === "2d" ? (
         <PixelOffice2D
+          overview={overview}
+          deskSettings={deskSettings}
+          onDeskSettingsClose={() => setDeskSettings(false)}
           agents={allVisibleAgents}
           animationState={officeAnimationState}
           streamingTextByAgentId={streamingTextByAgentId}
@@ -4813,6 +4752,58 @@ export function OfficeScreen({
           />
         ) : null}
       </section>
+  );
+
+  return (
+    <main className="relative h-full w-full overflow-hidden bg-black">
+      {showGatewayLoadingOverlay ? (
+        <div
+          className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-[#120a05]/76"
+          aria-label="Connecting to runtime"
+          role="status"
+        >
+          <div className="rounded-xl border border-amber-700/45 bg-[#1a1008] px-8 py-6 shadow-2xl">
+            <RunningAvatarLoader
+              size={28}
+              trackWidth={76}
+              label="Connecting to your runtime..."
+              labelClassName="text-amber-100/80"
+            />
+          </div>
+        </div>
+      ) : null}
+      {showGatewayConnectOverlay ? (
+        <div className="pointer-events-auto absolute inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#120a05]/76 px-4 py-10">
+          <div className="mb-10 w-full max-w-[860px] rounded-2xl border border-amber-900/55 bg-[#120a05]/98 p-3 shadow-2xl">
+            <GatewayConnectScreen
+              renderMode={officeRenderMode}
+              onRenderModeChange={handleOfficeRenderModeChange}
+              gatewayUrl={gatewayUrl}
+              token={token}
+              selectedAdapterType={selectedAdapterType}
+              activeAdapterType={activeAdapterType}
+              localGatewayDefaults={localGatewayDefaults}
+              status={status}
+              error={gatewayError}
+              onGatewayUrlChange={setGatewayUrl}
+              onTokenChange={setToken}
+              onAdapterTypeChange={setSelectedAdapterType}
+              onUseLocalDefaults={useLocalGatewayDefaults}
+              onConnect={() => void connect()}
+            />
+          </div>
+        </div>
+      ) : null}
+      {overview ? (
+        <AnoOfficeDesk agents={allVisibleAgents} online={status === "connected"}
+          connection={status === "connected" ? (activeAdapterType === "demo" ? "Demo terhubung" : "Terhubung") : status === "connecting" ? "Menghubungkan…" : "Mode luring"}
+          onAgent={handleOpenAgentChat} onExplore={() => setOverview(false)}
+          onTasks={() => openOfficePanel("kanban")} onMeeting={() => openOfficePanel("playbooks")}
+          onLog={() => openOfficePanel("history")} onSettings={() => setDeskSettings(true)}>
+          {scene}
+        </AnoOfficeDesk>
+      ) : <>{scene}<button type="button" onClick={() => setOverview(true)} className="fixed bottom-4 left-4 z-30 rounded border border-[#f7d774]/50 bg-[#0b0b0d] px-3 py-2 text-xs text-[#f7d774]">← Ringkasan kantor</button></>}
+
 
       {showEmptyFleetBanner ? (
         <div className="pointer-events-none fixed left-1/2 top-16 z-40 w-full max-w-xl -translate-x-1/2 px-4">
@@ -4832,7 +4823,7 @@ export function OfficeScreen({
                     handleOpenCreateAgentWizard();
                   }}
                 >
-                  Add Agent
+                  Tambah agen
                 </button>
                 <button
                   type="button"
@@ -4841,7 +4832,7 @@ export function OfficeScreen({
                     handleOpenCompanyBuilder();
                   }}
                 >
-                  Build Company
+                  Susun tim
                 </button>
                 <button
                   type="button"
@@ -4850,7 +4841,7 @@ export function OfficeScreen({
                     void loadAgents({ forceSettings: true });
                   }}
                 >
-                  Retry
+                  Coba lagi
                 </button>
               </div>
             </div>
@@ -4869,7 +4860,7 @@ export function OfficeScreen({
         </div>
       ) : null}
 
-      {!debugEnabled ? (
+      {(!debugEnabled && (!overview || sidebarOpen)) ? (
         <HQSidebar
           open={sidebarOpen}
           activeTab={activeSidebarTab}
@@ -4967,7 +4958,7 @@ export function OfficeScreen({
         }}
       />
 
-      {showOnboardingWizard ? (
+      {showOnboardingWizard && (forceShowOnboarding || (!overview && selectedAdapterType !== "demo")) ? (
         <OnboardingWizard
           key={companyCreatedSignal > 0 ? `onboarding-company-created-${companyCreatedSignal}` : "onboarding-default"}
           gatewayConnected={status === "connected"}
@@ -4994,7 +4985,7 @@ export function OfficeScreen({
         />
       ) : null}
 
-      {showHermesConsole ? (
+      {showHermesConsole && !overview ? (
         <section className="pointer-events-auto fixed bottom-3 left-3 z-30 flex w-[520px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded border border-cyan-500/25 bg-black/78 shadow-2xl backdrop-blur">
           <div className="flex items-center justify-between border-b border-cyan-500/15 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-200/80">
             <span>Agent Event Console</span>
@@ -5011,7 +5002,7 @@ export function OfficeScreen({
                 className="rounded border border-cyan-500/20 px-2 py-0.5 text-[9px] text-cyan-100/70 transition-colors hover:border-cyan-400/45 hover:text-cyan-50"
               >
                 {hermesConsoleCopyStatus === "copied"
-                  ? "Copied"
+                  ? "Tersalin"
                   : hermesConsoleCopyStatus === "error"
                     ? "Copy Failed"
                     : "Copy JSON"}
@@ -5028,7 +5019,7 @@ export function OfficeScreen({
                 onClick={handleClearHermesConsole}
                 className="rounded border border-cyan-500/20 px-2 py-0.5 text-[9px] text-cyan-100/70 transition-colors hover:border-cyan-400/45 hover:text-cyan-50"
               >
-                Clear
+                Bersihkan
               </button>
               <button
                 type="button"
@@ -5060,7 +5051,7 @@ export function OfficeScreen({
                     onClick={() => setHermesConsoleSearch("")}
                     className="rounded border border-cyan-500/20 px-2 py-1 text-[9px] uppercase tracking-[0.16em] text-cyan-100/70 transition-colors hover:border-cyan-400/45 hover:text-cyan-50"
                   >
-                    Reset
+                    Atur ulang
                   </button>
                 ) : null}
               </div>
@@ -5150,7 +5141,7 @@ export function OfficeScreen({
                     {entry.thinkingText ? (
                       <div className="mt-2 rounded border border-fuchsia-400/15 bg-fuchsia-950/15 px-2 py-1 text-fuchsia-100/90">
                         <div className="text-[9px] uppercase tracking-[0.16em] text-fuchsia-300/70">
-                          Thinking
+                          Penalaran
                         </div>
                         <div className="mt-1 whitespace-pre-wrap break-words">
                           {renderHermesHighlightedText(
@@ -5208,7 +5199,7 @@ export function OfficeScreen({
 
       <div
         className={`fixed bottom-3 z-30 flex flex-col items-end gap-2 ${sidebarOpen ? "right-84" : "right-3"} ${
-          debugEnabled ? "hidden" : ""
+          debugEnabled || (overview && !chatOpen) ? "hidden" : ""
         }`}
       >
         {chatOpen && (
@@ -5230,7 +5221,7 @@ export function OfficeScreen({
                 {!chatRosterCollapsed ? (
                   <>
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-white/60">
-                      Agents
+                      Agen
                     </span>
                     <span className="font-mono text-[10px] text-white/40">
                       {chatRosterEntries.length}
@@ -5279,7 +5270,7 @@ export function OfficeScreen({
                   </div>
                 ) : chatRosterEntries.length === 0 ? (
                   <div className="px-3 py-4 font-mono text-[11px] text-white/30">
-                    No agents.
+                    Belum ada agen.
                   </div>
                 ) : (
                   chatRosterEntries.map((agent) => {
@@ -5433,7 +5424,7 @@ export function OfficeScreen({
                 />
               ) : (
                 <div className="flex flex-1 items-center justify-center font-mono text-[12px] text-white/30">
-                  Select an agent to chat.
+                  Pilih agen untuk memulai percakapan.
                 </div>
               )}
             </div>
@@ -5448,12 +5439,12 @@ export function OfficeScreen({
           {chatOpen ? (
             <>
               <ChevronDown className="h-3.5 w-3.5" />
-              <span>HIDE CHAT</span>
+              <span>TUTUP OBROLAN</span>
             </>
           ) : (
             <>
               <MessageSquare className="h-3.5 w-3.5" />
-              <span>CHAT</span>
+              <span>OBROLAN</span>
               {runningCount > 0 ? (
                 <span className="rounded bg-amber-500/20 px-1 text-[10px] text-amber-400">
                   {runningCount}

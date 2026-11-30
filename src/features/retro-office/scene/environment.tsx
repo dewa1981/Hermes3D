@@ -1,6 +1,8 @@
 "use client";
 
-import { memo, useMemo, type ReactNode } from "react";
+import { memo, useEffect, useMemo, type ReactNode } from "react";
+import { CanvasTexture, SRGBColorSpace } from "three";
+import { officeBrands, officeRooms } from "@/lib/office/ano99";
 import {
   CANVAS_H,
   CANVAS_W,
@@ -66,6 +68,24 @@ function FramedPicture({
       <group position={[0, 0, artZ]}>{art}</group>
     </group>
   );
+}
+
+/** Local canvas typography: the wall works without a font CDN. */
+function OfficePlaque({ brand, index }: { brand: string; index: number }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 640; canvas.height = 220;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#141416"; ctx.fillRect(0, 0, 640, 220);
+    ctx.strokeStyle = "#9d874d"; ctx.lineWidth = 4; ctx.strokeRect(8, 8, 624, 204);
+    ctx.textAlign = "center"; ctx.fillStyle = "#f7d774";
+    ctx.font = "600 26px sans-serif"; ctx.fillText(`ANO99 GROUP   /   0${index + 1}`, 320, 54);
+    ctx.font = "bold 72px sans-serif"; ctx.fillText(brand, 320, 136);
+    ctx.font = "30px sans-serif"; ctx.fillText(officeRooms[index], 320, 189);
+    const map = new CanvasTexture(canvas); map.colorSpace = SRGBColorSpace; return map;
+  }, [brand, index]);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return <mesh><planeGeometry args={[2.32, 0.8]} /><meshBasicMaterial map={texture} toneMapped={false} /></mesh>;
 }
 
 function UsaFlagArt() {
@@ -824,128 +844,10 @@ export const WallPictures = memo(function WallPictures({
         />
       ) : null}
 
-      <FramedPicture
-        position={[localCenterX - 7.5, pictureY, northZ]}
-        rotY={0}
-        w={0.58}
-        h={0.42}
-        frameColor="#1a0e06"
-        bgColor="#f8f4ec"
-        art={
-          <>
-            <mesh position={[-0.12, 0.07, 0]}>
-              <planeGeometry args={[0.22, 0.14]} />
-              <meshBasicMaterial color="#c0392b" />
-            </mesh>
-            <mesh position={[0.09, 0.07, 0]}>
-              <planeGeometry args={[0.18, 0.14]} />
-              <meshBasicMaterial color="#2980b9" />
-            </mesh>
-            <mesh position={[0.04, -0.07, 0]}>
-              <planeGeometry args={[0.26, 0.12]} />
-              <meshBasicMaterial color="#f39c12" />
-            </mesh>
-            <mesh position={[0, 0, 0.001]}>
-              <planeGeometry args={[0.006, 0.3]} />
-              <meshBasicMaterial color="#1c1008" />
-            </mesh>
-            <mesh position={[0, 0.01, 0.001]}>
-              <planeGeometry args={[0.4, 0.006]} />
-              <meshBasicMaterial color="#1c1008" />
-            </mesh>
-          </>
-        }
-      />
-
-      <FramedPicture
-        position={[localCenterX - 1.5, pictureY, northZ]}
-        rotY={0}
-        w={0.64}
-        h={0.4}
-        frameColor="#2a1a0a"
-        bgColor="#a8d8f0"
-        art={
-          <>
-            <mesh position={[0, 0.08, 0]}>
-              <planeGeometry args={[0.56, 0.1]} />
-              <meshBasicMaterial color="#6ab8e8" />
-            </mesh>
-            <mesh position={[0.18, 0.09, 0.001]}>
-              <circleGeometry args={[0.038, 12]} />
-              <meshBasicMaterial color="#f8d060" />
-            </mesh>
-            <mesh position={[0, 0, 0.001]}>
-              <planeGeometry args={[0.56, 0.1]} />
-              <meshBasicMaterial color="#7ab870" />
-            </mesh>
-            <mesh position={[-0.12, -0.04, 0.002]}>
-              <planeGeometry args={[0.28, 0.1]} />
-              <meshBasicMaterial color="#5a9a58" />
-            </mesh>
-            <mesh position={[0, -0.1, 0.001]}>
-              <planeGeometry args={[0.56, 0.08]} />
-              <meshBasicMaterial color="#8b6348" />
-            </mesh>
-          </>
-        }
-      />
-
-      <FramedPicture
-        position={[localCenterX + 4, pictureY, northZ]}
-        rotY={0}
-        w={0.5}
-        h={0.42}
-        frameColor="#1a0e06"
-        bgColor="#f0d090"
-        art={
-          <>
-            <mesh position={[0, 0.07, 0]}>
-              <planeGeometry args={[0.4, 0.12]} />
-              <meshBasicMaterial color="#e07820" />
-            </mesh>
-            <mesh position={[0, -0.02, 0]}>
-              <planeGeometry args={[0.4, 0.09]} />
-              <meshBasicMaterial color="#c0403a" />
-            </mesh>
-            <mesh position={[0, -0.1, 0]}>
-              <planeGeometry args={[0.4, 0.08]} />
-              <meshBasicMaterial color="#4a2870" />
-            </mesh>
-          </>
-        }
-      />
-
-      <FramedPicture
-        position={[localCenterX + 8.5, pictureY, northZ]}
-        rotY={0}
-        w={0.55}
-        h={0.38}
-        frameColor="#262626"
-        bgColor="#101820"
-        art={
-          <>
-            {([-0.11, -0.05, 0.01, 0.07, 0.12] as const).map((y, index) => (
-              <mesh
-                key={index}
-                position={[index % 2 === 0 ? -0.04 : 0.02, y, 0]}
-              >
-                <planeGeometry args={[0.22 + (index % 3) * 0.07, 0.012]} />
-                <meshBasicMaterial
-                  color={
-                    ["#22d3ee", "#a78bfa", "#4ade80", "#f472b6", "#fb923c"][
-                      index
-                    ]
-                  }
-                />
-              </mesh>
-            ))}
-            <mesh position={[0.17, 0.12, 0]}>
-              <circleGeometry args={[0.018, 10]} />
-              <meshBasicMaterial color="#22d3ee" />
-            </mesh>
-          </>
-        }
-      />
+      {officeBrands.map((brand, index) => (
+        <FramedPicture key={brand} position={[localCenterX + (index - 2.5) * 3.4, pictureY, northZ]}
+          w={2.42} h={0.9} frameColor="#9d874d" bgColor="#0b0b0d" art={<OfficePlaque brand={brand} index={index} />} />
+      ))}
 
       <FramedPicture
         position={[localCenterX - 5.5, pictureY, southZ]}

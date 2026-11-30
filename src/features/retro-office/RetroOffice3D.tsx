@@ -2570,11 +2570,11 @@ export function RetroOffice3D({
   githubSkill = null,
   taskManagerEnabled = false,
   soundhermesEnabled = false,
-  officeTitle = "Luke Headquarters",
+  officeTitle = "ANO99 Virtual Office",
   officeTitleLoaded = false,
   remoteOfficeEnabled = false,
   remoteOfficeSourceKind = "presence_endpoint",
-  remoteOfficeLabel = "Remote Office",
+  remoteOfficeLabel = "Kantor jarak jauh",
   remoteOfficePresenceUrl = "",
   remoteOfficeGatewayUrl = "",
   remoteOfficeStatusText = "Remote office disabled.",
@@ -6471,7 +6471,7 @@ export function RetroOffice3D({
               className="rounded-xl border border-emerald-500/20 bg-[#0b1410]/90 px-3 py-2 text-left shadow-lg backdrop-blur-sm transition-colors hover:border-emerald-400/35 hover:bg-[#102017]/95"
             >
               <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-200/80">
-                Standup
+                Rapat
               </div>
               <div className="mt-1 text-[11px] font-semibold text-white/90">
                 {standupMeeting.phase === "gathering"
@@ -6608,7 +6608,7 @@ export function RetroOffice3D({
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-500/70">
-                    Team roster
+                    Daftar agen
                   </div>
                   <div className="mt-1 text-sm font-semibold text-amber-100">
                     Compact view for larger fleets.
@@ -6722,7 +6722,7 @@ export function RetroOffice3D({
                       {onAgentDelete && !isRemoteAgent ? (
                         <button
                           type="button"
-                          title="Delete agent"
+                          title="Hapus agen"
                           onClick={() => {
                             onAgentDelete(agent.id);
                             setAgentRosterOpen(false);
@@ -6876,7 +6876,7 @@ export function RetroOffice3D({
           >
             <div className="flex items-center justify-between">
               <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-500/70">
-                Desk actions
+                Tindakan meja
               </div>
               <button
                 type="button"
@@ -6886,7 +6886,7 @@ export function RetroOffice3D({
                 }}
                 className="rounded border border-amber-900/25 px-2 py-0.5 text-[10px] text-amber-200/70 transition-colors hover:border-amber-600/40 hover:text-amber-100"
               >
-                Close
+                Tutup
               </button>
             </div>
             <div className="mt-2 rounded-md border border-amber-900/20 bg-[#1a120b] px-2.5 py-2 text-[11px] text-amber-100/90">
@@ -6909,7 +6909,7 @@ export function RetroOffice3D({
                 disabled={!selectedDeskActionAssignedAgentId}
                 className="rounded-md border border-emerald-700/35 bg-emerald-900/20 px-2 py-2 text-[11px] font-semibold text-emerald-100 transition-colors hover:bg-emerald-800/30 disabled:cursor-not-allowed disabled:opacity-45"
               >
-                Go to desk
+                Ke meja
               </button>
               <button
                 type="button"
@@ -6917,7 +6917,7 @@ export function RetroOffice3D({
                 disabled={!onDeskAssignmentChange}
                 className="rounded-md border border-amber-700/35 bg-amber-900/18 px-2 py-2 text-[11px] font-semibold text-amber-100 transition-colors hover:bg-amber-800/30 disabled:cursor-not-allowed disabled:opacity-45"
               >
-                Assign agent
+                Tempatkan agen
               </button>
             </div>
             {deskAssignPickerOpen && onDeskAssignmentChange ? (
@@ -6955,7 +6955,7 @@ export function RetroOffice3D({
             <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-[#120e08]/90 backdrop-blur-sm border border-amber-700/40 rounded-full px-3 py-1 z-20 pointer-events-none select-none">
               <Camera size={10} className="text-amber-400" />
               <span className="text-[10px] font-bold text-amber-300 tracking-widest uppercase">
-                {followed?.name ?? "Agent"}
+                {followed?.name ?? "Agen"}
               </span>
               <span className="text-[9px] text-amber-600/60">
                 · click 📷 to exit
@@ -7196,7 +7196,7 @@ export function RetroOffice3D({
                     <div className="mt-2 text-lg font-semibold text-cyan-50">
                       {qaTestingAgentId
                         ? (agents.find((agent) => agent.id === qaTestingAgentId)
-                            ?.name ?? "Agent")
+                            ?.name ?? "Agen")
                         : "QA Operator"}
                     </div>
                     <div className="mt-2 text-sm leading-6 text-cyan-50/72">
@@ -7405,7 +7405,7 @@ export function RetroOffice3D({
       {/* Edit mode badge. */}
       {!immersiveOverlayActive && editMode && (
         <div className="absolute top-3 left-3 px-3 py-1 rounded-md bg-amber-500/90 text-[#1a1008] text-xs font-bold uppercase tracking-widest pointer-events-none z-10">
-          Edit Mode
+          Mode edit
         </div>
       )}
 
@@ -7485,7 +7485,7 @@ export function RetroOffice3D({
           </div>
           <div>
             <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-amber-500/65">
-              Rotate
+              Putar
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <button
@@ -7541,7 +7541,7 @@ export function RetroOffice3D({
       {!immersiveOverlayActive && editMode && drawerOpen && !selectedItem && (
         <div className="absolute bottom-14 right-3 w-52 max-h-[calc(100vh-100px)] overflow-y-auto rounded-lg bg-[#1c1610]/95 border border-amber-800/20 p-3 shadow-xl backdrop-blur-sm z-20">
           <div className="text-[10px] text-amber-500/70 font-bold uppercase tracking-widest mb-3">
-            Objects
+            Objek
           </div>
           <div className="grid grid-cols-2 gap-2">
             {PALETTE.map((entry) => (
@@ -7584,17 +7584,17 @@ export function RetroOffice3D({
           {onAddAgent ? (
             <button
               onClick={onAddAgent}
-              title="Add agent"
+              title="Tambah agen"
               className="flex h-7 items-center justify-center gap-1 rounded-md border border-cyan-500/35 bg-[#071018]/92 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200 transition-all backdrop-blur-sm hover:border-cyan-400/55 hover:text-white"
             >
               <UserPlus size={12} />
-              <span>Add</span>
+              <span>Tambah</span>
             </button>
           ) : null}
           {onRenderModeChange ? (
             <button
               onClick={() => onRenderModeChange("2d")}
-              title="Switch to the 2D pixel office"
+              title="Beralih ke kantor piksel 2D"
               className="flex h-7 items-center justify-center gap-1 rounded-md border border-white/15 bg-[#120e08]/92 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/75 transition-all backdrop-blur-sm hover:border-cyan-400/45 hover:text-cyan-100"
             >
               <span>2D</span>
@@ -7641,7 +7641,7 @@ export function RetroOffice3D({
           </button>
           <button
             onClick={() => setSettingsModalOpen(true)}
-            title="Voice reply settings"
+            title="Pengaturan suara"
             className={`w-7 h-7 flex items-center justify-center rounded-md transition-all backdrop-blur-sm border ${settingsModalOpen ? "bg-amber-500/30 text-amber-300 border-amber-500/50" : "bg-[#1c1610]/80 text-amber-500/40 border-amber-900/20 hover:text-amber-400"}`}
           >
             <Settings2 size={12} />
@@ -7661,14 +7661,14 @@ export function RetroOffice3D({
                 onClick={handleReset}
                 className="px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-[#2a1e14]/90 text-amber-400/60 border border-amber-800/20 hover:bg-[#3a2a1a] backdrop-blur-sm"
               >
-                Reset
+                Atur ulang
               </button>
               {selectedUid && (
                 <button
                   onClick={handleDelete}
                   className="px-3 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-red-900/40 text-red-400 border border-red-800/30 hover:bg-red-900/60 backdrop-blur-sm"
                 >
-                  Delete
+                  Hapus
                 </button>
               )}
               <button
@@ -7687,17 +7687,17 @@ export function RetroOffice3D({
             <div className="flex items-start justify-between border-b border-cyan-500/10 px-4 py-3">
               <div>
                 <div className="font-mono text-[10px] font-semibold tracking-[0.28em] text-cyan-300/75">
-                  STUDIO SETTINGS
+                  PENGATURAN KANTOR
                 </div>
                 <div className="mt-1 text-[11px] text-white/45">
-                  Customize the office banner and spoken replies across the app.
+                  Atur spanduk kantor dan balasan suara.
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSettingsModalOpen(false)}
                 className="flex h-7 w-7 items-center justify-center rounded-md border border-cyan-500/10 bg-black/20 text-cyan-100/70 transition-colors hover:border-cyan-400/30 hover:text-cyan-100"
-                aria-label="Close studio settings"
+                aria-label="Tutup pengaturan kantor"
               >
                 <X size={12} />
               </button>

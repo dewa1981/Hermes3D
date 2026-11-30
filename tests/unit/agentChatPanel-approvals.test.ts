@@ -83,7 +83,7 @@ describe("AgentChatPanel exec approvals", () => {
     );
 
     expect(screen.getByTestId("exec-approval-card-approval-1")).toBeInTheDocument();
-    expect(screen.getByText("Exec approval required")).toBeInTheDocument();
+    expect(screen.getByText("Perlu persetujuan eksekusi")).toBeInTheDocument();
     expect(screen.getByText("npm run test")).toBeInTheDocument();
     expect(screen.getByText("Host: gateway")).toBeInTheDocument();
     expect(screen.getByText("CWD: /repo")).toBeInTheDocument();

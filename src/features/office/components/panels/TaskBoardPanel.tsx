@@ -39,8 +39,8 @@ export function TaskBoardPanel({
 }) {
   return (
     <TaskBoardView
-      title="Hermes Tasks"
-      subtitle="The Hermes agent task lifecycle at a glance."
+      title="Tugas tim"
+      subtitle="Pantau alur tugas tim, dari masuk hingga selesai."
       agents={agents}
       cardsByStatus={cardsByStatus}
       selectedCard={selectedCard}

@@ -9,7 +9,7 @@ import type { CronJobSummary } from "@/lib/cron/types";
 
 const createCard = (overrides: Partial<TaskBoardCard> = {}): TaskBoardCard => ({
   id: "task-1",
-  title: "New task",
+  title: "Tugas baru",
   description: "",
   status: "inbox",
   source: "hermes3d_manual",
@@ -117,19 +117,19 @@ describe("TaskBoardView", () => {
       })
     );
 
-    fireEvent.click(screen.getAllByRole("button", { name: /new task/i })[0]!);
-    fireEvent.click(screen.getByRole("button", { name: /refresh/i }));
-    fireEvent.click(screen.getAllByRole("button", { name: /new task/i })[1]!);
-    fireEvent.change(screen.getByLabelText("Title"), {
+    fireEvent.click(screen.getAllByRole("button", { name: /tugas baru/i })[0]!);
+    fireEvent.click(screen.getByRole("button", { name: /muat ulang/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /tugas baru/i })[1]!);
+    fireEvent.change(screen.getByLabelText("Judul"), {
       target: { value: "Create marketing website" },
     });
     fireEvent.change(screen.getByLabelText("Status"), {
       target: { value: "working" },
     });
-    fireEvent.change(screen.getByLabelText("Assigned agent"), {
+    fireEvent.change(screen.getByLabelText("Agen penanggung jawab"), {
       target: { value: "agent-1" },
     });
-    fireEvent.click(screen.getByRole("button", { name: /delete task/i }));
+    fireEvent.click(screen.getByRole("button", { name: /hapus tugas/i }));
 
     expect(onCreateCard).toHaveBeenCalledTimes(1);
     expect(onRefreshCronJobs).toHaveBeenCalledTimes(1);

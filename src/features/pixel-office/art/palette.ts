@@ -7,40 +7,40 @@
 // low-contrast texture accents so large floor areas read calm, not busy.
 // ---------------------------------------------------------------------------
 
-export const GRASS_BASE = "#b5dc9c";
-export const GRASS_MOTTLE = "#c3e5ab";
-export const GRASS_MOTTLE_DEEP = "#aad48f";
-export const GRASS_BLADE = "#9ccb80";
-export const GRASS_FLOWER = "#f7f3e9";
-export const GRASS_FLOWER_PINK = "#f3cdd8";
-export const GRASS_FLOWER_CENTER = "#f0d98c";
-export const GRASS_ALT_BASE = "#b3da99";
-export const GRASS_DARK_BASE = "#a2cf88";
-export const GRASS_DARK_MOTTLE = "#aed695";
-export const GRASS_DARK_MOTTLE_DEEP = "#97c67c";
-export const GRASS_DARK_BLADE = "#90bf75";
+export const GRASS_BASE = "#26312e";
+export const GRASS_MOTTLE = "#2b3631";
+export const GRASS_MOTTLE_DEEP = "#242f2a";
+export const GRASS_BLADE = "#334038";
+export const GRASS_FLOWER = "#657161";
+export const GRASS_FLOWER_PINK = "#5d675d";
+export const GRASS_FLOWER_CENTER = "#998c63";
+export const GRASS_ALT_BASE = "#29342e";
+export const GRASS_DARK_BASE = "#212b28";
+export const GRASS_DARK_MOTTLE = "#2c3730";
+export const GRASS_DARK_MOTTLE_DEEP = "#232e28";
+export const GRASS_DARK_BLADE = "#303d34";
 
 export const PATH_BASE = "#e3ddd0";
 export const PATH_SPECKLE = "#d7d0c0";
 export const PATH_PEBBLE_LIGHT = "#ece7db";
 
-export const FLOOR_CREAM = "#f4efe4";
-export const FLOOR_CREAM_CHECK = "#f3ede1";
-export const FLOOR_CREAM_LINE = "#ebe4d5";
+export const FLOOR_CREAM = "#a39c89";
+export const FLOOR_CREAM_CHECK = "#a59e8c";
+export const FLOOR_CREAM_LINE = "#99927e";
 export const FLOOR_WHITE = "#f8f7f3";
 export const FLOOR_WHITE_LINE = "#f6f5f0";
 export const FLOOR_WHITE_SPECK = "#efede6";
 
-export const FLOOR_WOOD = "#ecd9c3";
-export const FLOOR_WOOD_TONE = "#e9d4bc";
+export const FLOOR_WOOD = "#c2ab87";
+export const FLOOR_WOOD_TONE = "#bfa681";
 export const FLOOR_WOOD_LIGHT = "#f0dfcb";
 export const FLOOR_WOOD_SEAM = "#dfc9ae";
 export const FLOOR_WOOD_GRAIN = "#e5d1b8";
 
-export const CARPET_PURPLE = "#b7b1e2";
-export const CARPET_PURPLE_DOT = "#aca5da";
-export const CARPET_BLUE = "#a9c8e6";
-export const CARPET_BLUE_DOT = "#9dbcdc";
+export const CARPET_PURPLE = "#657275";
+export const CARPET_PURPLE_DOT = "#616d70";
+export const CARPET_BLUE = "#8c927e";
+export const CARPET_BLUE_DOT = "#828976";
 
 export const KITCHEN_TILE_LIGHT = "#e4e6dd";
 export const KITCHEN_TILE_DARK = "#d8dbd0";
@@ -51,15 +51,15 @@ export const GYM_MAT = "#c4d2e0";
 export const GYM_MAT_LINE = "#b3c3d4";
 export const GYM_MAT_SEAM = "#bccbd9";
 
-export const SERVER_FLOOR = "#5b6478";
+export const SERVER_FLOOR = "#4e5656";
 export const SERVER_FLOOR_GRID = "#4e576a";
 export const SERVER_FLOOR_LIGHT = "#677085";
 export const SERVER_FLOOR_VENT = "#454e60";
 
-export const WALL_TOP = "#6e7687";
-export const WALL_TOP_SHEEN = "#767e8e";
-export const WALL_FACE = "#8b93a4";
-export const WALL_EDGE = "#9aa2b2";
+export const WALL_TOP = "#353b3b";
+export const WALL_TOP_SHEEN = "#454a45";
+export const WALL_FACE = "#565c56";
+export const WALL_EDGE = "#74796c";
 export const WALL_SEAM = "#7e8697";
 export const WALL_SEAM_HIGHLIGHT = "#959dad";
 export const WALL_BASEBOARD = "#626a7a";

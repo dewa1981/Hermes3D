@@ -1,4 +1,8 @@
-# Hermes3D — A 3D Workspace for AI Agents
+# ANO99 Virtual Office
+
+Kantor Virtual Tim AI Ano99 Group. Lihat [BUILD_NOTES.md](BUILD_NOTES.md) untuk menjalankan demo lokal, membuka kantor dan mereproduksi screenshot.
+
+## Proyek asal: Hermes3D
 
 <p align="center">
     <img src="assets/branding/hermes3d-hero.png" alt="Hermes3D" width="700">
